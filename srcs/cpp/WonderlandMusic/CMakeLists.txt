@@ -21,7 +21,7 @@ find_package( Qt6 QUIET COMPONENTS ${qt_find_mode_list} )
 
 if( NOT Qt6_FOUND OR NOT EXISTS "${Qt6_DIR}" )
 	# # 使用 qt6
-	set( Current_Qt_Version 6.11.1 )
+	set( Current_Qt_Version 6.12.0 )
 	set( Qt6_DIR "C:/Qt/${Current_Qt_Version}/msvc2022_64/lib/cmake/QT6/" )
 	init_qt_dir_event( "${Qt6_DIR}" )
 	find_package( Qt6 REQUIRED COMPONENTS ${qt_find_mode_list} )

@@ -1,4 +1,4 @@
-﻿{
+{
   "version": 3,
   "configurePresets": [
     {
@@ -26,35 +26,35 @@
     {
       "hidden": true,
       "name": "Qt-Default",
-      "inherits": "6.11.1_msvc2022_64",
+      "inherits": "6.12.0_msvc2022_64",
       "vendor": {
         "qt-project.org/Default": {
-          "checksum": "o3wyhdSJowIQfmlh9MKMzhTV+VU="
+          "checksum": "mYJUPfiAcvgtZzuZIZY5TA+y0rg="
         }
       }
     },
     {
       "hidden": true,
-      "name": "6.11.1_msvc2022_64",
+      "name": "6.12.0_msvc2022_64",
       "inherits": "Qt",
       "environment": {
-        "QTDIR": "C:/Qt/6.11.1/msvc2022_64"
+        "QTDIR": "C:/Qt/6.12.0/msvc2022_64"
       },
       "architecture": {
-        "strategy": "set",
+        "strategy": "external",
         "value": "x64"
       },
-      "generator": "Visual Studio 17 2022",
+      "generator": "Ninja",
       "vendor": {
         "qt-project.org/Version": {
-          "checksum": "H/vhkwrr/lHIqOfIrHwRliI9ZlU="
+          "checksum": "XO6CtFzL8b3jQeRY8APINQ30csg="
         }
       }
     }
   ],
   "vendor": {
     "qt-project.org/Presets": {
-      "checksum": "2Ul/UTo2fktXKmhjegIQzejr2VQ="
+      "checksum": "6BOHCfrhhDY5w8TvZHrC2j5fq6E="
     }
   }
 }
