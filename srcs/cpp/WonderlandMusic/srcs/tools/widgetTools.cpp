@@ -65,10 +65,11 @@ bool widgetTools::showMultipleSelectFileDialog( QStringList &result_select_file,
 	auto absoluteFilePath = info.absoluteFilePath( );
 	multipleSelectDialog->setDirectory( absoluteFilePath );
 	moveWidgetToCenterPos( parent, multipleSelectDialog );
-	int exec = multipleSelectDialog->exec( );
-	result_select_file = multipleSelectDialog->selectedFiles( );
+	bool execResult = multipleSelectDialog->exec( ) == QDialog::Accepted;
+	if( execResult )
+		result_select_file = multipleSelectDialog->selectedFiles( );
 	delete multipleSelectDialog;
-	return exec == QDialog::Accepted;
+	return execResult;
 }
 
 bool widgetTools::showMultipleSelectDirDialog( QStringList &result_select_file, const QString &select_default_dir_path, QWidget *parent, const QString &title_text ) {
@@ -87,8 +88,9 @@ bool widgetTools::showMultipleSelectDirDialog( QStringList &result_select_file, 
 	QFileInfo info( select_default_dir_path );
 	auto absoluteFilePath = info.absoluteFilePath( );
 	multipleSelectDialog->setDirectory( absoluteFilePath );
-	int exec = multipleSelectDialog->exec( );
-	result_select_file = multipleSelectDialog->selectedFiles( );
+	bool execResult = multipleSelectDialog->exec( ) == QDialog::Accepted;
+	if( execResult )
+		result_select_file = multipleSelectDialog->selectedFiles( );
 	delete multipleSelectDialog;
-	return exec == QDialog::Accepted;
+	return execResult;
 }
