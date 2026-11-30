@@ -2,6 +2,7 @@
 #define APPMAINWINDOW_H_H_HEAD__FILE__
 #include <QMainWindow>
 
+class MainWindoInfo;
 class AppMainWindowJsonKey;
 class MainWidget;
 
@@ -11,14 +12,14 @@ class AppMainWindow : public QMainWindow {
 private:
 	MainWidget *mainWidget;
 	AppMainWindowJsonKey *jsonKey;
-
-private:
-	void loadWindowInfo( );
-	void saveWindowInfo( );
+	MainWindoInfo *mainWindoInfo;
 
 public:
 	AppMainWindow( );
 	~AppMainWindow( ) override;
+
+protected:
+	bool event( QEvent *event ) override;
 };
 
 #endif // APPMAINWINDOW_H_H_HEAD__FILE__

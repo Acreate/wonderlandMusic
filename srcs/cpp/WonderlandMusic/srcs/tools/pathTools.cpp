@@ -1,7 +1,6 @@
 ﻿#include "pathTools.h"
 
 #include <QDir>
-#include <QJsonDocument>
 #include <QJsonObject>
 bool pathTools::createPathDir( const QString &create_dir_path ) {
 	QFileInfo pathInfo( create_dir_path );
