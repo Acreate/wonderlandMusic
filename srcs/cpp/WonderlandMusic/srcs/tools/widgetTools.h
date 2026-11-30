@@ -1,8 +1,7 @@
 ﻿#ifndef WIDGETTOOLS_H_H_HEAD__FILE__
 #define WIDGETTOOLS_H_H_HEAD__FILE__
-#include <vector>
+#include <QStringList>
 
-class QString;
 class QMenu;
 class QWidget;
 class QPoint;
@@ -30,14 +29,14 @@ namespace widgetTools {
 	/// @param title_text 窗口标题
 	/// @param filter 过滤文件公式
 	/// @return 失败返回 false
-	bool showMultipleSelectFileDialog( std::vector< QString > &result_select_file, const QString &select_default_dir_path, QWidget *parent, const QString &title_text, const QString &filter );
+	bool showMultipleSelectFileDialog( QStringList &result_select_file, const QString &select_default_dir_path, QWidget *parent, const QString &title_text, const QString &filter );
 	/// @brief 显示一个文件夹选择窗口
 	/// @param result_select_file 返回的选择列表
 	/// @param select_default_dir_path 显示的选择初始路径
 	/// @param parent 父窗口
 	/// @param title_text 窗口标题
 	/// @return 失败返回 false
-	bool showMultipleSelectDirDialog( std::vector< QString > &result_select_file, const QString &select_default_dir_path, QWidget *parent, const QString &title_text );
+	bool showMultipleSelectDirDialog( QStringList &result_select_file, const QString &select_default_dir_path, QWidget *parent, const QString &title_text );
 }
 
 #endif // WIDGETTOOLS_H_H_HEAD__FILE__

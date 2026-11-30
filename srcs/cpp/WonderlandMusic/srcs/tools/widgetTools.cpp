@@ -45,7 +45,7 @@ bool widgetTools::getMenuSuggestionShowMenuPos( QPoint &suggestion_show_pos, con
 	return false;
 }
 
-bool widgetTools::showMultipleSelectFileDialog( std::vector< QString > &result_select_file, const QString &select_default_dir_path, QWidget *parent, const QString &title_text, const QString &filter ) {
+bool widgetTools::showMultipleSelectFileDialog( QStringList &result_select_file, const QString &select_default_dir_path, QWidget *parent, const QString &title_text, const QString &filter ) {
 	QFileDialog *multipleSelectDialog = new QFileDialog;
 	if( multipleSelectDialog == nullptr )
 		return false;
@@ -66,21 +66,12 @@ bool widgetTools::showMultipleSelectFileDialog( std::vector< QString > &result_s
 	multipleSelectDialog->setDirectory( absoluteFilePath );
 	moveWidgetToCenterPos( parent, multipleSelectDialog );
 	multipleSelectDialog->exec( );
-	auto selectList = multipleSelectDialog->selectedFiles( );
+	result_select_file = multipleSelectDialog->selectedFiles( );
 	delete multipleSelectDialog;
-	qint64 qsizetype = selectList.size( );
-	if( qsizetype == 0 )
-		return false;
-	result_select_file.resize( qsizetype );
-	auto desData = result_select_file.data( );
-	auto sourData = selectList.data( );
-	qint64 index = 0;
-	for( ; index < qsizetype; index += 1 )
-		desData[ index ] = sourData[ index ];
 	return true;
 }
 
-bool widgetTools::showMultipleSelectDirDialog( std::vector< QString > &result_select_file, const QString &select_default_dir_path, QWidget *parent, const QString &title_text ) {
+bool widgetTools::showMultipleSelectDirDialog( QStringList &result_select_file, const QString &select_default_dir_path, QWidget *parent, const QString &title_text ) {
 	QFileDialog *multipleSelectDialog = new QFileDialog;
 	if( multipleSelectDialog == nullptr )
 		return false;
@@ -97,16 +88,7 @@ bool widgetTools::showMultipleSelectDirDialog( std::vector< QString > &result_se
 	auto absoluteFilePath = info.absoluteFilePath( );
 	multipleSelectDialog->setDirectory( absoluteFilePath );
 	multipleSelectDialog->exec( );
-	auto selectList = multipleSelectDialog->selectedFiles( );
+	result_select_file = multipleSelectDialog->selectedFiles( );
 	delete multipleSelectDialog;
-	qint64 qsizetype = selectList.size( );
-	if( qsizetype == 0 )
-		return false;
-	result_select_file.resize( qsizetype );
-	auto desData = result_select_file.data( );
-	auto sourData = selectList.data( );
-	qint64 index = 0;
-	for( ; index < qsizetype; index += 1 )
-		desData[ index ] = sourData[ index ];
 	return true;
 }
