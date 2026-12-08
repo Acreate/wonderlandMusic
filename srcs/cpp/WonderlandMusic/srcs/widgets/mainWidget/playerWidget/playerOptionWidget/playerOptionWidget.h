@@ -1,0 +1,21 @@
+﻿#ifndef PLAYEROPTIONWIDGET_H_H_HEAD__FILE__
+#define PLAYEROPTIONWIDGET_H_H_HEAD__FILE__
+#include <QWidget>
+
+class PlayerWidget;
+class QPushButton;
+
+class PlayerOptionWidget : public QWidget {
+protected:
+	QPushButton *optionShowPushButton;
+	PlayerWidget *playerWidget;
+	QIcon *collapsIcon;
+	QIcon *expandIcon;
+
+public:
+	explicit PlayerOptionWidget( PlayerWidget *player_widget );
+	virtual bool optionCollapse( );
+	virtual bool optionExpand( );
+};
+
+#endif // PLAYEROPTIONWIDGET_H_H_HEAD__FILE__

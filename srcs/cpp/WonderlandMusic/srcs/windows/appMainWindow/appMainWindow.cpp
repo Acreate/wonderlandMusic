@@ -331,14 +331,12 @@ AppMainWindowJsonKey::~AppMainWindowJsonKey( ) {
 }
 
 AppMainWindow::AppMainWindow( ) {
-	mainWidget = new MainWidget;
 	jsonKey = new AppMainWindowJsonKey( this );
-	mainWidget->setParent( this );
-	setCentralWidget( mainWidget );
 
 	auto mainWindoInfo = jsonKey->jsonObjectSyncDisk( ) == false ? nullptr : jsonKey->getMainWindoInfo( );
 	if( mainWindoInfo != nullptr )
 		mainWindoInfo->syncAppMainWindow( );
+	mainWidget = new MainWidget( this );
 }
 AppMainWindow::~AppMainWindow( ) {
 	delete jsonKey;
