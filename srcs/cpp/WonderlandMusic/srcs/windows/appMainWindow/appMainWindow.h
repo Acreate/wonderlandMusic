@@ -12,7 +12,6 @@ class AppMainWindow : public QMainWindow {
 private:
 	MainWidget *mainWidget;
 	AppMainWindowJsonKey *jsonKey;
-	MainWindoInfo *mainWindoInfo;
 
 public:
 	AppMainWindow( );

@@ -7,6 +7,7 @@
 #include "../../tools/pathTools.h"
 
 class MainWindoInfo {
+	AppMainWindow *appMainWindow;
 	int x;
 	int y;
 	int w;
@@ -14,12 +15,39 @@ class MainWindoInfo {
 	int s;
 
 public:
-	MainWindoInfo( int x, int y, int w, int h, int s )
-		: x( x ),
+	MainWindoInfo( AppMainWindow *app_main_window, int x, int y, int w, int h, int s )
+		: appMainWindow( app_main_window ),
+		x( x ),
 		y( y ),
 		w( w ),
 		h( h ),
 		s( s ) {
+	}
+	MainWindoInfo( const MainWindoInfo &other )
+		: appMainWindow { other.appMainWindow },
+		x { other.x },
+		y { other.y },
+		w { other.w },
+		h { other.h },
+		s { other.s } {
+	}
+	MainWindoInfo & operator=( const MainWindoInfo &other ) {
+		if( this == &other )
+			return *this;
+		appMainWindow = other.appMainWindow;
+		x = other.x;
+		y = other.y;
+		w = other.w;
+		h = other.h;
+		s = other.s;
+		return *this;
+	}
+	virtual void setMainWindoInfo( AppMainWindow *app_main_window, int x, int y, int w, int h, int s ) {
+		this->x = x;
+		this->y = y;
+		this->w = w;
+		this->h = h;
+		this->s = s;
 	}
 	virtual int getX( ) const {
 		return x;
@@ -36,24 +64,50 @@ public:
 	virtual int getS( ) const {
 		return s;
 	}
+	virtual void setX( int x ) {
+		this->x = x;
+	}
+
+	virtual void setY( int y ) {
+		this->y = y;
+	}
+
+	virtual void setW( int w ) {
+		this->w = w;
+	}
+
+	virtual void setH( int h ) {
+		this->h = h;
+	}
+
+	virtual void setS( int s ) {
+		this->s = s;
+	}
+
 	virtual ~MainWindoInfo( ) {
 	}
-	virtual bool syncAppMainWindow( AppMainWindow *sync_app_main_window ) {
+	virtual bool syncAppMainWindow( ) {
+		if( appMainWindow == nullptr )
+			return false;
 		if( s == 0 )
 			return false;
-		sync_app_main_window->setGeometry( x, y, w, h );
+		if( w < 0 || h < 0 )
+			return false;
+		appMainWindow->setGeometry( x, y, w, h );
 		if( s == 1 )
-			sync_app_main_window->showNormal( );
+			appMainWindow->showNormal( );
 		else
-			sync_app_main_window->showMaximized( );
+			appMainWindow->showMaximized( );
 		return true;
 	}
-	virtual bool appMainWindowSync( AppMainWindow *sync_app_main_window ) {
-		if( sync_app_main_window->isMaximized( ) )
+	virtual bool appMainWindowSync( ) {
+		if( appMainWindow == nullptr )
+			return false;
+		if( appMainWindow->isMaximized( ) )
 			s = 2;
 		else
 			s = 1;
-		auto geometry = sync_app_main_window->geometry( );
+		auto geometry = appMainWindow->geometry( );
 		x = geometry.x( );
 		y = geometry.y( );
 		w = geometry.width( );
@@ -70,71 +124,111 @@ class AppMainWindowJsonKey {
 	QString wKey;
 	QString hKey;
 	QString sKey;
+	MainWindoInfo *mainWindoInfo;
+	AppMainWindow *appMainWindow;
+
+	AppMainWindowJsonKey( );
 
 public:
-	virtual bool jsonObjectSyncDisk( );
-	virtual bool diskSyncJsonObject( ) const;
-	AppMainWindowJsonKey( );
+	AppMainWindowJsonKey( AppMainWindow *app_main_window, const MainWindoInfo &main_windo_info );
+	AppMainWindowJsonKey( AppMainWindow *app_main_window );
 	virtual ~AppMainWindowJsonKey( );
-	virtual void setX( int x );
-	virtual void setY( int y );
-	virtual void setW( int w );
-	virtual void setH( int h );
-	virtual void setS( int s );
-	virtual void setMainWindoInfo( MainWindoInfo &main_windo_info );
+	virtual MainWindoInfo * setX( int x );
+	virtual MainWindoInfo * setY( int y );
+	virtual MainWindoInfo * setW( int w );
+	virtual MainWindoInfo * setH( int h );
+	virtual MainWindoInfo * setS( int s );
+	virtual MainWindoInfo * setMainWindoInfo( const MainWindoInfo &main_windo_info );
+	virtual MainWindoInfo * setMainWindoInfo( int x, int y, int w, int h, int s );
+	virtual MainWindoInfo * getMainWindoInfo( ) const;
 	virtual bool getX( int &result_var ) const;
 	virtual bool getY( int &result_var ) const;
 	virtual bool getW( int &result_var ) const;
 	virtual bool getH( int &result_var ) const;
 	virtual bool getS( int &result_var ) const;
-	virtual bool getMainWindoInfo( MainWindoInfo &result_var ) const;
+	virtual AppMainWindow * getAppMainWindow( ) const;
+	virtual bool appMainWindowSync( );
+	virtual bool jsonObjectSyncDisk( );
+	virtual bool diskSyncJsonObject( ) const;
 };
 
-void AppMainWindowJsonKey::setMainWindoInfo( MainWindoInfo &main_windo_info ) {
+AppMainWindow * AppMainWindowJsonKey::getAppMainWindow( ) const {
+	return appMainWindow;
+}
+bool AppMainWindowJsonKey::appMainWindowSync( ) {
+	if( appMainWindow == nullptr )
+		return false;
+	if( mainWindoInfo->appMainWindowSync( ) == false )
+		return false;
+	json.insert( xKey, mainWindoInfo->getX( ) );
+	json.insert( yKey, mainWindoInfo->getY( ) );
+	json.insert( wKey, mainWindoInfo->getW( ) );
+	json.insert( hKey, mainWindoInfo->getH( ) );
+	json.insert( sKey, mainWindoInfo->getS( ) );
+	return true;
+}
+MainWindoInfo * AppMainWindowJsonKey::setMainWindoInfo( const MainWindoInfo &main_windo_info ) {
 	json.insert( xKey, main_windo_info.getX( ) );
 	json.insert( yKey, main_windo_info.getY( ) );
 	json.insert( wKey, main_windo_info.getW( ) );
 	json.insert( hKey, main_windo_info.getH( ) );
 	json.insert( sKey, main_windo_info.getS( ) );
+	*mainWindoInfo = main_windo_info;
+	return mainWindoInfo;
 }
-bool AppMainWindowJsonKey::getMainWindoInfo( MainWindoInfo &result_var ) const {
-	if( json.size( ) > 4 ) {
-		int x;
-		int y;
-		int w;
-		int h;
-		int s;
-		auto begin = json.begin( );
-		auto end = json.end( );
-		QString key;
-		for( ; begin != end; ++begin ) {
-			key = begin.key( );
-			if( key == xKey ) {
-				x = begin->toInt( 0 );
-				if( x == 0 )
-					return false;
-			} else if( key == yKey ) {
-				y = begin->toInt( 0 );
-				if( y == 0 )
-					return false;
-			} else if( key == wKey ) {
-				w = begin->toInt( 0 );
-				if( w == 0 )
-					return false;
-			} else if( key == hKey ) {
-				h = begin->toInt( 0 );
-				if( h == 0 )
-					return false;
-			} else if( key == sKey ) {
-				s = begin->toInt( 0 );
-				if( s == 0 )
-					return false;
+MainWindoInfo * AppMainWindowJsonKey::setMainWindoInfo( int x, int y, int w, int h, int s ) {
+	mainWindoInfo->setMainWindoInfo( appMainWindow, x, y, w, h, s );
+	return mainWindoInfo;
+}
+MainWindoInfo * AppMainWindowJsonKey::getMainWindoInfo( ) const {
+	if( appMainWindow != nullptr && mainWindoInfo != nullptr ) {
+		qsizetype count = json.size( );
+		if( count > 4 ) {
+			count = 0;
+			int x;
+			int y;
+			int w;
+			int h;
+			int s;
+			auto begin = json.begin( );
+			auto end = json.end( );
+			QString key;
+			for( ; begin != end; ++begin ) {
+				key = begin.key( );
+				if( key == xKey ) {
+					x = begin->toInt( 0 );
+					if( x == 0 )
+						return nullptr;
+					count += 1;
+				} else if( key == yKey ) {
+					y = begin->toInt( 0 );
+					if( y == 0 )
+						return nullptr;
+					count += 1;
+				} else if( key == wKey ) {
+					w = begin->toInt( 0 );
+					if( w == 0 )
+						return nullptr;
+					count += 1;
+				} else if( key == hKey ) {
+					h = begin->toInt( 0 );
+					if( h == 0 )
+						return nullptr;
+					count += 1;
+				} else if( key == sKey ) {
+					s = begin->toInt( 0 );
+					if( s == 0 )
+						return nullptr;
+					count += 1;
+				}
 			}
+			if( count != 5 )
+				return nullptr;
+			mainWindoInfo->setMainWindoInfo( appMainWindow, x, y, w, h, s );
+			return mainWindoInfo;
 		}
-		result_var = MainWindoInfo( x, y, w, h, s );
-		return true;
 	}
-	return false;
+	return nullptr;
 }
 bool AppMainWindowJsonKey::getX( int &result_var ) const {
 	auto iterator = json.find( xKey );
@@ -181,20 +275,38 @@ bool AppMainWindowJsonKey::getS( int &result_var ) const {
 		return false;
 	return true;
 }
-void AppMainWindowJsonKey::setX( int x ) {
+MainWindoInfo * AppMainWindowJsonKey::setX( int x ) {
 	json.insert( xKey, x );
+	mainWindoInfo->setX( x );
+	return mainWindoInfo;
 }
-void AppMainWindowJsonKey::setY( int y ) {
+MainWindoInfo * AppMainWindowJsonKey::setY( int y ) {
 	json.insert( yKey, y );
+	mainWindoInfo->setY( y );
+	return mainWindoInfo;
 }
-void AppMainWindowJsonKey::setW( int w ) {
+MainWindoInfo * AppMainWindowJsonKey::setW( int w ) {
 	json.insert( wKey, w );
+	mainWindoInfo->setW( w );
+	return mainWindoInfo;
 }
-void AppMainWindowJsonKey::setH( int h ) {
+MainWindoInfo * AppMainWindowJsonKey::setH( int h ) {
 	json.insert( hKey, h );
+	mainWindoInfo->setH( h );
+	return mainWindoInfo;
 }
-void AppMainWindowJsonKey::setS( int s ) {
+MainWindoInfo * AppMainWindowJsonKey::setS( int s ) {
 	json.insert( sKey, s );
+	mainWindoInfo->setS( s );
+	return mainWindoInfo;
+}
+AppMainWindowJsonKey::AppMainWindowJsonKey( AppMainWindow *app_main_window, const MainWindoInfo &main_windo_info ) : AppMainWindowJsonKey( ) {
+	mainWindoInfo = new MainWindoInfo( main_windo_info );
+	appMainWindow = app_main_window;
+}
+AppMainWindowJsonKey::AppMainWindowJsonKey( AppMainWindow *app_main_window ) : AppMainWindowJsonKey( ) {
+	appMainWindow = app_main_window;
+	mainWindoInfo = new MainWindoInfo( appMainWindow, 0, 0, 0, 0, 0 );
 }
 AppMainWindowJsonKey::AppMainWindowJsonKey( ) {
 	jsonFilePath = "./app/json/main.window.json";
@@ -212,28 +324,28 @@ bool AppMainWindowJsonKey::diskSyncJsonObject( ) const {
 	return pathTools::writeContents( json, jsonFilePath );
 }
 AppMainWindowJsonKey::~AppMainWindowJsonKey( ) {
+	delete mainWindoInfo;
 }
 
 AppMainWindow::AppMainWindow( ) {
 	mainWidget = new MainWidget;
-	jsonKey = new AppMainWindowJsonKey;
-	mainWindoInfo = new MainWindoInfo( 0, 0, 0, 0, 0 );
+	jsonKey = new AppMainWindowJsonKey( this );
 	mainWidget->setParent( this );
 	setCentralWidget( mainWidget );
-	if( jsonKey->jsonObjectSyncDisk( ) == false || jsonKey->getMainWindoInfo( *mainWindoInfo ) == false || mainWindoInfo->syncAppMainWindow( this ) == false ) {
-	}
+
+	auto mainWindoInfo = jsonKey->jsonObjectSyncDisk( ) == false ? nullptr : jsonKey->getMainWindoInfo( );
+	if( mainWindoInfo != nullptr )
+		mainWindoInfo->syncAppMainWindow( );
 }
 AppMainWindow::~AppMainWindow( ) {
 	delete jsonKey;
-	delete mainWindoInfo;
 }
 
 bool AppMainWindow::event( QEvent *event ) {
 	auto eventType = event->type( );
 	switch( eventType ) {
 		case QEvent::Hide :
-			mainWindoInfo->appMainWindowSync( this );
-			jsonKey->setMainWindoInfo( *mainWindoInfo );
+			jsonKey->appMainWindowSync( );
 			jsonKey->diskSyncJsonObject( );
 			break;
 	}
