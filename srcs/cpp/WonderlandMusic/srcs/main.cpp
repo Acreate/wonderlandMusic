@@ -1,9 +1,11 @@
 ﻿#include <QApplication>
 
+#include "instance/application/application.h"
+
 #include "windows/appMainWindow/appMainWindow.h"
 
 int main( int argc, char *argv[ ], char *envp[ ] ) {
-	QApplication *app = new QApplication( argc, argv );
+	Application *app = new Application( argc, argv );
 	AppMainWindow *mainWindow = new AppMainWindow;
 
 	mainWindow->show( );
