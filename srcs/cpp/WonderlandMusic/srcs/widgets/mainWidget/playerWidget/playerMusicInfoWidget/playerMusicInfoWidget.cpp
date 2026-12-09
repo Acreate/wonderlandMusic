@@ -10,6 +10,7 @@ PlayerMusicInfoWidget::PlayerMusicInfoWidget( PlayerWidget *player_widget ) : pl
 	musicTitleLabel = new QLabel( "未知-未知", this );
 	musicLyricLabel = new QLabel( "不存在歌词", this );
 
+	musicImagePushButton->setIconSize( QSize( 64, 64 ) );
 	musicImagePushButton->setIcon( QIcon( "./program/png/qtlogo-64.png" ) );
 
 	infoWidget = new QWidget( this );

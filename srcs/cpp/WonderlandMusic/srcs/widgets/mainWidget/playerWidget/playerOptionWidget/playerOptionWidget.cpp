@@ -5,6 +5,7 @@
 #include <qlayout.h>
 PlayerOptionWidget::PlayerOptionWidget( PlayerWidget *player_widget ) : playerWidget( player_widget ), QWidget( player_widget ) {
 	optionShowPushButton = new QPushButton( "", this );
+	optionShowPushButton->setIconSize( QSize( 32, 32 ) );
 	collapsIcon = new QIcon( "./program/png/收缩按钮.png" );
 	expandIcon = new QIcon( "./program/png/展开按钮.png" );
 

@@ -13,6 +13,10 @@ PlayerMusicControlWidget::PlayerMusicControlWidget( PlayerWidget *player_widget 
 	playControlStartIcon = new QIcon( "./program/png/播放.png" );
 	playControlPauseIcon = new QIcon( "./program/png/停止.png" );
 
+	playControlPushButton->setIconSize( QSize( 32, 32 ) );
+	musicPreviousPushButton->setIconSize( QSize( 32, 32 ) );
+	musicNextPushButton->setIconSize( QSize( 32, 32 ) );
+
 	playControlPushButton->setIcon( *playControlStartIcon );
 	musicPreviousPushButton->setIcon( QIcon( "./program/png/上一曲.png" ) );
 	musicNextPushButton->setIcon( QIcon( "./program/png/下一曲.png" ) );
