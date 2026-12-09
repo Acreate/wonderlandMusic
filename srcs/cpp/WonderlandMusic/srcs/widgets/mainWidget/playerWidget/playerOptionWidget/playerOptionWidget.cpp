@@ -11,6 +11,7 @@ PlayerOptionWidget::PlayerOptionWidget( PlayerWidget *player_widget ) : playerWi
 	optionShowPushButton->setIcon( *expandIcon );
 
 	mainLayout = new QVBoxLayout( this );
+	mainLayout->setContentsMargins( 0, 0, 0, 0 );
 	mainLayout->addWidget( optionShowPushButton );
 	adjustSize( );
 }

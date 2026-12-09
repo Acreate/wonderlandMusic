@@ -16,12 +16,17 @@ PlayerWidget::PlayerWidget( MainWidget *main_widget ) : QWidget( main_widget ), 
 	playerMusicControlWidget = new PlayerMusicControlWidget( this );
 	playerMusicProcessWidget = new PlayerMusicProcessWidget( this );
 	playerOptionWidget = new PlayerOptionWidget( this );
-	
+
+	playerMusicProcessWidget->setSizePolicy( QSizePolicy::MinimumExpanding, QSizePolicy::Minimum );
+
 	mainLayout = new QHBoxLayout( this );
-	mainLayout->addWidget( playerMusicInfoWidget, 0, Qt::AlignLeft );
-	mainLayout->addWidget( playerMusicProcessWidget, 8, Qt::AlignRight );
-	mainLayout->addWidget( playerMusicControlWidget, 0, Qt::AlignRight );
-	mainLayout->addWidget( playerOptionWidget, 0, Qt::AlignRight );
+	mainLayout->setContentsMargins( 0, 0, 0, 0 );
+	mainLayout->addWidget( playerMusicInfoWidget, 0 );
+	mainLayout->addWidget( playerMusicProcessWidget, 8 );
+	mainLayout->addWidget( playerMusicControlWidget, 0 );
+	mainLayout->addWidget( playerOptionWidget, 0 );
+	mainLayout->setSpacing( 10 );
+	adjustSize( );
 }
 PlayerWidget::~PlayerWidget( ) {
 	delete mainLayout;
