@@ -6,6 +6,7 @@
 
 #include "../playerWidget.h"
 PlayerMusicControlWidget::PlayerMusicControlWidget( PlayerWidget *player_widget ) : playerWidget( player_widget ), QWidget( player_widget ) {
+	playerTag = false;
 	playControlPushButton = new QPushButton( "", this );
 	musicPreviousPushButton = new QPushButton( "", this );
 	musicNextPushButton = new QPushButton( "", this );
@@ -26,6 +27,15 @@ PlayerMusicControlWidget::PlayerMusicControlWidget( PlayerWidget *player_widget 
 	mainLayout->addWidget( playControlPushButton );
 	mainLayout->addWidget( musicNextPushButton );
 	adjustSize( );
+
+	connect( playControlPushButton, &QPushButton::clicked, [this]( ) {
+		if( playerTag )
+			pause( );
+		else
+			player( );
+	} );
+	connect( musicPreviousPushButton, &QPushButton::clicked, this, &PlayerMusicControlWidget::previous );
+	connect( musicNextPushButton, &QPushButton::clicked, this, &PlayerMusicControlWidget::next );
 }
 PlayerMusicControlWidget::~PlayerMusicControlWidget( ) {
 	delete mainLayout;
@@ -35,17 +45,23 @@ PlayerMusicControlWidget::~PlayerMusicControlWidget( ) {
 	delete playControlStartIcon;
 	delete playControlPauseIcon;
 }
-bool PlayerMusicControlWidget::nextMusic( ) {
-	return false;
+bool PlayerMusicControlWidget::isPlayer( ) const {
+	return playerTag;
 }
-bool PlayerMusicControlWidget::previousMusic( ) {
-	return false;
-}
-bool PlayerMusicControlWidget::playCurrentMusic( ) {
+
+bool PlayerMusicControlWidget::setPlayCurrentMusic( ) {
 	playControlPushButton->setIcon( *playControlPauseIcon );
-	return false;
+	playerTag = true;
+	return true;
 }
-bool PlayerMusicControlWidget::pauseCurrentMusic( ) {
+bool PlayerMusicControlWidget::setPauseCurrentMusic( ) {
 	playControlPushButton->setIcon( *playControlStartIcon );
-	return false;
+	playerTag = false;
+	return true;
+}
+bool PlayerMusicControlWidgeTools::setPlayerToCurrentPlayerStatus( PlayerMusicControlWidget *player_music_control_widget ) {
+	return player_music_control_widget->setPlayCurrentMusic( );
+}
+bool PlayerMusicControlWidgeTools::setPlayerToCurrentPauseStatus( PlayerMusicControlWidget *player_music_control_widget ) {
+	return player_music_control_widget->setPauseCurrentMusic( );
 }

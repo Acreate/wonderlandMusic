@@ -27,6 +27,21 @@ PlayerWidget::PlayerWidget( MainWidget *main_widget ) : QWidget( main_widget ), 
 	mainLayout->addWidget( playerOptionWidget, 0 );
 	mainLayout->setSpacing( 10 );
 	adjustSize( );
+
+	connect( playerMusicControlWidget, &PlayerMusicControlWidget::previous, [] {
+		qDebug( ) << "上一曲";
+	} );
+	connect( playerMusicControlWidget, &PlayerMusicControlWidget::next, [] {
+		qDebug( ) << "下一曲";
+	} );
+	connect( playerMusicControlWidget, &PlayerMusicControlWidget::player, [this] {
+		qDebug( ) << "播放";
+		PlayerMusicControlWidgeTools::setPlayerToCurrentPlayerStatus( playerMusicControlWidget );
+	} );
+	connect( playerMusicControlWidget, &PlayerMusicControlWidget::pause, [this] {
+		qDebug( ) << "暂停";
+		PlayerMusicControlWidgeTools::setPlayerToCurrentPauseStatus( playerMusicControlWidget );
+	} );
 }
 PlayerWidget::~PlayerWidget( ) {
 	delete mainLayout;
