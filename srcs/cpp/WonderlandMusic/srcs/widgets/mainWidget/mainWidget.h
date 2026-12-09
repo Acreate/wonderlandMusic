@@ -2,6 +2,7 @@
 #define MAINWIDGET_H_H_HEAD__FILE__
 #include <QWidget>
 
+class QVBoxLayout;
 class AppMainWindow;
 class OptionWidget;
 class PlayerWidget;
@@ -13,7 +14,7 @@ protected:
 	PlayerWidget *playerWidget;
 	OptionWidget *optionWidget;
 	AppMainWindow *appMainWindow;
-	QLayout *mainLayout;
+	QVBoxLayout *mainLayout;
 
 public:
 	MainWidget( AppMainWindow *app_main_window );

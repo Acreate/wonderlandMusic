@@ -11,8 +11,8 @@ MainWidget::MainWidget( AppMainWindow *app_main_window ) : QWidget( app_main_win
 	optionWidget = new OptionWidget( this );
 
 	mainLayout = new QVBoxLayout( this );
-	mainLayout->addWidget( playerWidget );
-	mainLayout->addWidget( optionWidget );
+	mainLayout->addWidget( playerWidget, 9, Qt::AlignTop );
+	mainLayout->addWidget( optionWidget, 1, Qt::AlignTop );
 	adjustSize( );
 
 	appMainWindow->setCentralWidget( this );
