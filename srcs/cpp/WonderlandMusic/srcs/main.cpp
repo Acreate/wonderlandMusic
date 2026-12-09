@@ -1,19 +1,12 @@
 ﻿#include <QApplication>
 
-#include "instance/application/application.h"
-
-#include "windows/appMainWindow/appMainWindow.h"
+#include "appInstance/appInstance.h"
 
 int main( int argc, char *argv[ ], char *envp[ ] ) {
-	Application *app = new Application( argc, argv );
-	AppMainWindow *mainWindow = new AppMainWindow;
+	AppInstance *instance = new AppInstance( argc, argv );
 
-	mainWindow->show( );
+	int execResult = instance->exec( );
 
-	int execResult = app->exec( );
-
-	delete mainWindow;
-	delete app;
-
+	delete instance;
 	return execResult;
 }
