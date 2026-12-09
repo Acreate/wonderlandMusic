@@ -7,14 +7,23 @@ PlayerOptionWidget::PlayerOptionWidget( PlayerWidget *player_widget ) : playerWi
 	optionShowPushButton = new QPushButton( "", this );
 	collapsIcon = new QIcon( "./program/png/收缩按钮.png" );
 	expandIcon = new QIcon( "./program/png/展开按钮.png" );
-	auto mainLayout = layout( );
+	optionShowPushButton->setIcon( *expandIcon );
+
+	mainLayout = new QVBoxLayout( this );
 	mainLayout->addWidget( optionShowPushButton );
+	adjustSize( );
+}
+PlayerOptionWidget::~PlayerOptionWidget( ) {
+	delete mainLayout;
+	delete optionShowPushButton;
+	delete collapsIcon;
+	delete expandIcon;
 }
 bool PlayerOptionWidget::optionCollapse( ) {
 	optionShowPushButton->setIcon( *collapsIcon );
-	return false;
+	return true;
 }
 bool PlayerOptionWidget::optionExpand( ) {
 	optionShowPushButton->setIcon( *expandIcon );
-	return false;
+	return true;
 }

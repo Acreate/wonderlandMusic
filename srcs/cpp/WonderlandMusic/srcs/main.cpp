@@ -8,5 +8,10 @@ int main( int argc, char *argv[ ], char *envp[ ] ) {
 
 	mainWindow->show( );
 
-	return app->exec( );
+	int execResult = app->exec( );
+
+	delete mainWindow;
+	delete app;
+
+	return execResult;
 }

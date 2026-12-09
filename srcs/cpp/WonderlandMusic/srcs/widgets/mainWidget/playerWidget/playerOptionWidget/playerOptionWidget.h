@@ -11,9 +11,11 @@ protected:
 	PlayerWidget *playerWidget;
 	QIcon *collapsIcon;
 	QIcon *expandIcon;
+	QLayout *mainLayout;
 
 public:
 	explicit PlayerOptionWidget( PlayerWidget *player_widget );
+	~PlayerOptionWidget( ) override;
 	virtual bool optionCollapse( );
 	virtual bool optionExpand( );
 };
