@@ -1,0 +1,8 @@
+﻿#ifndef OPTIONCENTERWIDGET_H_H_HEAD__FILE__
+#define OPTIONCENTERWIDGET_H_H_HEAD__FILE__
+
+class OptionCenterWidget {
+	
+};
+
+#endif // OPTIONCENTERWIDGET_H_H_HEAD__FILE__

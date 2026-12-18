@@ -10,13 +10,17 @@
 #include "optionWidgetItem/optionWidgetItem.h"
 OptionWidget::OptionWidget( MainWidget *main_widget ) : QWidget( main_widget ),
 	mainWidget( main_widget ), currentOptionWidgetItem( nullptr ) {
-	new MusicListOptionItem( this );
+	auto musicListOptionItem = new MusicListOptionItem( this );
+	requestShow( musicListOptionItem );
 }
 bool OptionWidget::requestShow( OptionWidgetItem *request_option_widget_item ) {
 	if( OptionWidget::takeItem( request_option_widget_item ) == false )
 		return false;
 	if( OptionWidgetTools::showItem( request_option_widget_item ) == false )
 		return false;
+	auto old = currentOptionWidgetItem;
+	currentOptionWidgetItem = request_option_widget_item;
+	OptionWidgetTools::hideItem( old );
 	return true;
 }
 bool OptionWidget::requestHide( OptionWidgetItem *request_option_widget_item ) {

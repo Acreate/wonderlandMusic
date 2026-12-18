@@ -1,0 +1,8 @@
+﻿#ifndef OPTIONBUTTONWIDGET_H_H_HEAD__FILE__
+#define OPTIONBUTTONWIDGET_H_H_HEAD__FILE__
+
+class OptionButtonWidget {
+	
+};
+
+#endif // OPTIONBUTTONWIDGET_H_H_HEAD__FILE__
