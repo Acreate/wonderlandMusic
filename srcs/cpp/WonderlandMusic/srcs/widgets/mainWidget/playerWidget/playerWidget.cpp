@@ -1,7 +1,7 @@
 ﻿#include "playerWidget.h"
 
 #include "../mainWidget.h"
-#include <QHBoxLayout>
+#include <QResizeEvent>
 #include <QPainter>
 #include <qcoreevent.h>
 
@@ -19,17 +19,22 @@ PlayerWidget::PlayerWidget( MainWidget *main_widget ) : QWidget( main_widget ), 
 	playerMusicProcessWidget = new PlayerMusicProcessWidget( this );
 	playerOptionWidget = new PlayerOptionWidget( this );
 
-	playerMusicProcessWidget->setSizePolicy( QSizePolicy::MinimumExpanding, QSizePolicy::Minimum );
-
-	mainLayout = new QHBoxLayout( this );
-	mainLayout->setContentsMargins( 0, 0, 0, 0 );
-	mainLayout->addWidget( playerMusicInfoWidget, 0 );
-	mainLayout->addWidget( playerMusicProcessWidget, 8 );
-	mainLayout->addWidget( playerMusicControlWidget, 0 );
-	mainLayout->addWidget( playerOptionWidget, 0 );
-	mainLayout->setSpacing( 10 );
+	int width = playerMusicInfoWidget->width( ) + playerMusicControlWidget->width( ) + playerMusicProcessWidget->width( ) + playerOptionWidget->width( );
+	int height = 20;
+	int compHeight = playerMusicInfoWidget->height( );
+	if( height < compHeight )
+		height = compHeight;
+	compHeight = playerMusicControlWidget->height( );
+	if( height < compHeight )
+		height = compHeight;
+	compHeight = playerMusicProcessWidget->height( );
+	if( height < compHeight )
+		height = compHeight;
+	compHeight = playerOptionWidget->height( );
+	if( height < compHeight )
+		height = compHeight;
+	setMinimumSize( width, height );
 	adjustSize( );
-
 	connect( playerMusicControlWidget, &PlayerMusicControlWidget::previous, [] {
 		qDebug( ) << "上一曲";
 	} );
@@ -46,7 +51,6 @@ PlayerWidget::PlayerWidget( MainWidget *main_widget ) : QWidget( main_widget ), 
 	} );
 }
 PlayerWidget::~PlayerWidget( ) {
-	delete mainLayout;
 	delete playerMusicInfoWidget;
 	delete playerMusicControlWidget;
 	delete playerMusicProcessWidget;
@@ -63,11 +67,31 @@ bool PlayerWidget::optionCollapse( ) {
 }
 bool PlayerWidget::event( QEvent *event ) {
 	auto type = event->type( );
+
 	switch( type ) {
-		case QEvent::Paint :
-			//QPainter p( this );
-			//p.fillRect( contentsRect( ), Qt::GlobalColor::black );
-			break;
+		case QEvent::Resize : {
+			auto resizeEvent = static_cast< QResizeEvent * >( event );
+			auto newSize = resizeEvent->size( );
+			int newWidgetWidth = newSize.width( );
+			int newWidgetHeight = newSize.height( );
+
+			playerMusicInfoWidget->move( 0, 0 );
+			int InfoWidth = playerMusicInfoWidget->width( );
+			int processY = newWidgetHeight - playerMusicProcessWidget->height( );
+			int controlWidth = playerMusicControlWidget->width( );
+			int optionWidth = playerOptionWidget->width( );
+			int left = playerMusicInfoWidget->width( );
+			left = newWidgetWidth - left - controlWidth - optionWidth;
+			playerMusicProcessWidget->move( InfoWidth, processY );
+			playerMusicProcessWidget->setFixedWidth( left );
+
+			left += InfoWidth;
+			playerMusicControlWidget->move( left, 0 );
+			left += playerMusicControlWidget->width( );
+			processY = newWidgetHeight - playerOptionWidget->height( );
+			playerOptionWidget->move( left, processY );
+		}
+		break;
 	}
 	return QWidget::event( event );
 }

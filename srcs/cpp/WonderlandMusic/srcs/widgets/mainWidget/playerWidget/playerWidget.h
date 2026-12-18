@@ -21,7 +21,6 @@ protected:
 	PlayerMusicProcessWidget *playerMusicProcessWidget;
 	PlayerMusicControlWidget *playerMusicControlWidget;
 	PlayerOptionWidget *playerOptionWidget;
-	QHBoxLayout *mainLayout;
 
 public:
 	PlayerWidget( MainWidget *main_widget );

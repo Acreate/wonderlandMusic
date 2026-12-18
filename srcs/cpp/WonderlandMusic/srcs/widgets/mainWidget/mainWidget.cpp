@@ -18,7 +18,7 @@ MainWidget::MainWidget( AppMainWindow *app_main_window ) : QWidget( app_main_win
 	appMainWindow->setCentralWidget( this );
 	if( playerWidget->isExpand( ) == false )
 		optionWidget->hide( );
-	setMinimumWidth( 500 );
+	setMinimumSize( playerWidget->minimumSize( ) );
 	adjustSize( );
 }
 MainWidget::~MainWidget( ) {
