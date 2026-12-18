@@ -14,6 +14,7 @@
 #include "playerOptionWidget/playerOptionWidget.h"
 
 PlayerWidget::PlayerWidget( MainWidget *main_widget ) : QWidget( main_widget ), mainWidget( main_widget ) {
+	setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Preferred );
 	playerMusicInfoWidget = new PlayerMusicInfoWidget( this );
 	playerMusicControlWidget = new PlayerMusicControlWidget( this );
 	playerMusicProcessWidget = new PlayerMusicProcessWidget( this );

@@ -1,4 +1,6 @@
 ﻿#include "mainWidget.h"
+
+#include <QPainter>
 #include <QVBoxLayout>
 #include <qcoreevent.h>
 
@@ -13,8 +15,8 @@ MainWidget::MainWidget( AppMainWindow *app_main_window ) : QWidget( app_main_win
 	optionWidget = new OptionWidget( this );
 
 	mainLayout = new QVBoxLayout( this );
-	mainLayout->addWidget( playerWidget, 9, Qt::AlignTop );
-	mainLayout->addWidget( optionWidget, 1, Qt::AlignTop );
+	mainLayout->addWidget( playerWidget );
+	mainLayout->addWidget( optionWidget );
 	appMainWindow->setCentralWidget( this );
 	if( playerWidget->isExpand( ) == false )
 		optionWidget->hide( );
@@ -36,4 +38,7 @@ bool MainWidget::eventFilter( QObject *watched, QEvent *event ) {
 		}
 	}
 	return QWidget::eventFilter( watched, event );
+}
+bool MainWidget::event( QEvent *event ) {
+	return QWidget::event( event );
 }

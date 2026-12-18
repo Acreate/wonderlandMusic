@@ -2,6 +2,9 @@
 #define OPTIONWIDGET_H_H_HEAD__FILE__
 #include <QWidget>
 
+class QVBoxLayout;
+class OptionCenterWidget;
+class OptionButtonWidget;
 class OptionWidgetItem;
 class MainWidget;
 
@@ -10,6 +13,9 @@ class OptionWidget : public QWidget {
 
 protected:
 	MainWidget *mainWidget;
+	QVBoxLayout *mainLayout;
+	OptionCenterWidget *optionCenterWidget;
+	OptionButtonWidget *optionButtonWidget;
 	QList< OptionWidgetItem * > optionWidgetItemList;
 	OptionWidgetItem *currentOptionWidgetItem;
 

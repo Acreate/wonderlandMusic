@@ -2,16 +2,30 @@
 
 #include <qcoreevent.h>
 #include <QPainter>
+#include <QVBoxLayout>
 
 #include "../mainWidget.h"
 
 #include "musicListOptionItem/musicListOptionItem.h"
 
+#include "optionButtonWidget/optionButtonWidget.h"
+
+#include "optionCenterWidget/optionCenterWidget.h"
+
 #include "optionWidgetItem/optionWidgetItem.h"
 OptionWidget::OptionWidget( MainWidget *main_widget ) : QWidget( main_widget ),
 	mainWidget( main_widget ), currentOptionWidgetItem( nullptr ) {
-	auto musicListOptionItem = new MusicListOptionItem( this );
-	requestShow( musicListOptionItem );
+	setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Expanding );
+
+	optionCenterWidget = new OptionCenterWidget( this );
+	optionButtonWidget = new OptionButtonWidget( this );
+
+	mainLayout = new QVBoxLayout( this );
+	mainLayout->addWidget( optionCenterWidget, 9 );
+	mainLayout->addWidget( optionButtonWidget, 1 );
+
+	//auto musicListOptionItem = new MusicListOptionItem( this );
+	//requestShow( musicListOptionItem );
 }
 bool OptionWidget::requestShow( OptionWidgetItem *request_option_widget_item ) {
 	if( OptionWidget::takeItem( request_option_widget_item ) == false )
