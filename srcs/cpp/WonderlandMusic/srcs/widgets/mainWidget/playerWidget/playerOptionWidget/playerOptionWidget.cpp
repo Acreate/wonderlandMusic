@@ -15,6 +15,7 @@ PlayerOptionWidget::PlayerOptionWidget( PlayerWidget *player_widget ) : playerWi
 	mainLayout->setContentsMargins( 0, 0, 0, 0 );
 	mainLayout->addWidget( optionShowPushButton );
 	adjustSize( );
+	expandStatus = true;
 }
 PlayerOptionWidget::~PlayerOptionWidget( ) {
 	delete mainLayout;
@@ -24,9 +25,14 @@ PlayerOptionWidget::~PlayerOptionWidget( ) {
 }
 bool PlayerOptionWidget::optionCollapse( ) {
 	optionShowPushButton->setIcon( *collapsIcon );
+	expandStatus = false;
 	return true;
 }
 bool PlayerOptionWidget::optionExpand( ) {
 	optionShowPushButton->setIcon( *expandIcon );
+	expandStatus = true;
 	return true;
+}
+bool PlayerOptionWidget::isExpand( ) const {
+	return expandStatus;
 }

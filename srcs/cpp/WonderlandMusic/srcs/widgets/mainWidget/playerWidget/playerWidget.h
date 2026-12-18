@@ -26,6 +26,12 @@ protected:
 public:
 	PlayerWidget( MainWidget *main_widget );
 	~PlayerWidget( ) override;
+	virtual bool isExpand( ) const;
+	virtual bool optionExpand( );
+	virtual bool optionCollapse( );
+
+protected:
+	bool event( QEvent *event ) override;
 };
 
 #endif // PLAYERWIDGET_H_H_HEAD__FILE__

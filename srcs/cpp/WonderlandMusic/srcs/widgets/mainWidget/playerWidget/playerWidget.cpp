@@ -2,6 +2,8 @@
 
 #include "../mainWidget.h"
 #include <QHBoxLayout>
+#include <QPainter>
+#include <qcoreevent.h>
 
 #include "playerMusicControlWidget/playerMusicControlWidget.h"
 
@@ -49,4 +51,22 @@ PlayerWidget::~PlayerWidget( ) {
 	delete playerMusicControlWidget;
 	delete playerMusicProcessWidget;
 	delete playerOptionWidget;
+}
+bool PlayerWidget::isExpand( ) const {
+	return playerOptionWidget->isExpand( );
+}
+bool PlayerWidget::optionExpand( ) {
+	return playerOptionWidget->optionExpand( );
+}
+bool PlayerWidget::optionCollapse( ) {
+	return playerOptionWidget->optionCollapse( );
+}
+bool PlayerWidget::event( QEvent *event ) {
+	//auto type = event->type( );
+	//switch( type ) {
+	//	case QEvent::Paint :
+	//		QPainter p( this );
+	//		p.fillRect( contentsRect( ), Qt::GlobalColor::black );
+	//}
+	return QWidget::event( event );
 }

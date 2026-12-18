@@ -2,6 +2,7 @@
 #define OPTIONWIDGET_H_H_HEAD__FILE__
 #include <QWidget>
 
+class OptionWidgetItem;
 class MainWidget;
 
 class OptionWidget : public QWidget {
@@ -9,9 +10,21 @@ class OptionWidget : public QWidget {
 
 protected:
 	MainWidget *mainWidget;
+	QList< OptionWidgetItem * > optionWidgetItemList;
+	OptionWidgetItem *currentOptionWidgetItem;
 
 public:
 	OptionWidget( MainWidget *main_widget );
+
+	virtual bool requestShow( OptionWidgetItem *request_option_widget_item );
+	virtual bool requestHide( OptionWidgetItem *request_option_widget_item );
+	virtual bool appendItem( OptionWidgetItem *option_widget_item );
+	virtual bool removeItem( OptionWidgetItem *option_widget_item );
+	virtual bool takeItem( OptionWidgetItem *option_widget_item );
+	virtual OptionWidgetItem * getCurrentOptionWidgetItem( ) const;
+
+protected:
+	bool event( QEvent *event ) override;
 };
 
 #endif // OPTIONWIDGET_H_H_HEAD__FILE__

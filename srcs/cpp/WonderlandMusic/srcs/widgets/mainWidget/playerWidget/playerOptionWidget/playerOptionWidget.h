@@ -10,6 +10,7 @@ protected:
 	QPushButton *optionShowPushButton;
 	PlayerWidget *playerWidget;
 	QIcon *collapsIcon;
+	bool expandStatus;
 	QIcon *expandIcon;
 	QLayout *mainLayout;
 
@@ -18,6 +19,7 @@ public:
 	~PlayerOptionWidget( ) override;
 	virtual bool optionCollapse( );
 	virtual bool optionExpand( );
+	virtual bool isExpand( ) const;
 };
 
 #endif // PLAYEROPTIONWIDGET_H_H_HEAD__FILE__
