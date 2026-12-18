@@ -15,8 +15,6 @@
 #include "optionWidgetItem/optionWidgetItem.h"
 OptionWidget::OptionWidget( MainWidget *main_widget ) : QWidget( main_widget ),
 	mainWidget( main_widget ), currentOptionWidgetItem( nullptr ) {
-	setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Expanding );
-
 	optionCenterWidget = new OptionCenterWidget( this );
 	optionButtonWidget = new OptionButtonWidget( this );
 

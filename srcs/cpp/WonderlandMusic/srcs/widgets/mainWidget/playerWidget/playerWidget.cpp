@@ -14,7 +14,6 @@
 #include "playerOptionWidget/playerOptionWidget.h"
 
 PlayerWidget::PlayerWidget( MainWidget *main_widget ) : QWidget( main_widget ), mainWidget( main_widget ) {
-	setSizePolicy( QSizePolicy::Expanding, QSizePolicy::Preferred );
 	playerMusicInfoWidget = new PlayerMusicInfoWidget( this );
 	playerMusicControlWidget = new PlayerMusicControlWidget( this );
 	playerMusicProcessWidget = new PlayerMusicProcessWidget( this );
@@ -63,11 +62,12 @@ bool PlayerWidget::optionCollapse( ) {
 	return playerOptionWidget->optionCollapse( );
 }
 bool PlayerWidget::event( QEvent *event ) {
-	//auto type = event->type( );
-	//switch( type ) {
-	//	case QEvent::Paint :
-	//		QPainter p( this );
-	//		p.fillRect( contentsRect( ), Qt::GlobalColor::black );
-	//}
+	auto type = event->type( );
+	switch( type ) {
+		case QEvent::Paint :
+			//QPainter p( this );
+			//p.fillRect( contentsRect( ), Qt::GlobalColor::black );
+			break;
+	}
 	return QWidget::event( event );
 }
