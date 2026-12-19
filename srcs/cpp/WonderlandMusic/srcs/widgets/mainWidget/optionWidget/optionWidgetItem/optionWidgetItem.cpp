@@ -47,3 +47,9 @@ bool OptionWidgetTools::showItem( OptionWidgetItem *show_option_widget_item ) {
 bool OptionWidgetTools::hideItem( OptionWidgetItem *hide_option_widget_item ) {
 	return hide_option_widget_item->hideItem( );
 }
+OptionWidgetItemWidget * OptionWidgetTools::getOptionWidgetItemWidget( OptionWidgetItem *option_widget_item ) {
+	return option_widget_item->getOptionWidgetItemWidget( );
+}
+OptionWidgetItemButton * OptionWidgetTools::getOptionWidgetItemButton( OptionWidgetItem *option_widget_item ) {
+	return option_widget_item->getOptionWidgetItemButton( );
+}

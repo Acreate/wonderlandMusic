@@ -6,6 +6,8 @@
 
 #include "../mainWidget.h"
 
+#include "musicListOptionItem/musicListOptionItem.h"
+
 #include "optionButtonWidget/optionButtonWidget.h"
 
 #include "optionCenterWidget/optionCenterWidget.h"
@@ -16,8 +18,8 @@ OptionWidget::OptionWidget( MainWidget *main_widget ) : QWidget( main_widget ),
 	optionCenterWidget = new OptionCenterWidget( this );
 	optionButtonWidget = new OptionButtonWidget( this );
 
-	//auto musicListOptionItem = new MusicListOptionItem( this );
-	//requestShow( musicListOptionItem );
+	auto musicListOptionItem = new MusicListOptionItem( this );
+	requestShow( musicListOptionItem );
 }
 bool OptionWidget::requestShow( OptionWidgetItem *request_option_widget_item ) {
 	if( OptionWidget::takeItem( request_option_widget_item ) == false )
@@ -47,6 +49,22 @@ bool OptionWidget::appendItem( OptionWidgetItem *option_widget_item ) {
 			if( data[ index ] == option_widget_item )
 				return true; // 已经存在
 	}
+
+	auto optionWidgetItemWidget = OptionWidgetTools::getOptionWidgetItemWidget( option_widget_item );
+	if( optionWidgetItemWidget == nullptr )
+		return false;
+	auto optionWidgetItemButton = OptionWidgetTools::getOptionWidgetItemButton( option_widget_item );
+	if( optionWidgetItemButton == nullptr )
+		return false;
+
+	auto f1 = OptionCenterWidgetTools::appendOptionWidgetItemWidget( optionCenterWidget, optionWidgetItemWidget );
+
+	auto f2 = OptionButtonWidgetTools::appendButtonWidget( optionButtonWidget, optionWidgetItemButton );
+	if( f1 == false || f2 == false ) {
+		OptionCenterWidgetTools::takeOptionWidgetItemWidget( optionCenterWidget, optionWidgetItemWidget );
+		OptionButtonWidgetTools::takeButtonWidget( optionButtonWidget, optionWidgetItemButton );
+		return false;
+	}
 	optionWidgetItemList.emplace_back( option_widget_item );
 	return true;
 }
@@ -65,6 +83,13 @@ bool OptionWidget::takeItem( OptionWidgetItem *option_widget_item ) {
 		decltype(count) index = 0;
 		for( ; index < count; index += 1 )
 			if( data[ index ] == option_widget_item ) {
+				auto optionWidgetItemWidget = OptionWidgetTools::getOptionWidgetItemWidget( option_widget_item );
+				auto optionWidgetItemButton = OptionWidgetTools::getOptionWidgetItemButton( option_widget_item );
+
+				auto f1 = OptionCenterWidgetTools::takeOptionWidgetItemWidget( optionCenterWidget, optionWidgetItemWidget );
+				auto f2 = OptionButtonWidgetTools::takeButtonWidget( optionButtonWidget, optionWidgetItemButton );
+				if( f1 == false || f2 == false )
+					return false;
 				auto iterator = optionWidgetItemList.begin( );
 				optionWidgetItemList.erase( iterator + index );
 				return true;

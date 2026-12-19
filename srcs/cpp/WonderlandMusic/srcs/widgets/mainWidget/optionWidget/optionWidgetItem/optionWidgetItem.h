@@ -46,5 +46,7 @@ class OptionWidgetTools {
 	friend class OptionWidget;
 	static bool showItem( OptionWidgetItem *show_option_widget_item );
 	static bool hideItem( OptionWidgetItem *hide_option_widget_item );
+	static OptionWidgetItemWidget * getOptionWidgetItemWidget( OptionWidgetItem *option_widget_item );
+	static OptionWidgetItemButton * getOptionWidgetItemButton( OptionWidgetItem *option_widget_item );
 };
 #endif // OPTIONWIDGETITEM_H_H_HEAD__FILE__
