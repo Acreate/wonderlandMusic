@@ -13,7 +13,6 @@ class OptionWidget : public QWidget {
 
 protected:
 	MainWidget *mainWidget;
-	QVBoxLayout *mainLayout;
 	OptionCenterWidget *optionCenterWidget;
 	OptionButtonWidget *optionButtonWidget;
 	QList< OptionWidgetItem * > optionWidgetItemList;

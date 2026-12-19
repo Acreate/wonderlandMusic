@@ -12,6 +12,8 @@ private:
 
 public:
 	OptionButtonWidget( OptionWidget *option_widget );
+protected:
+	bool event(QEvent *event) override;
 };
 
 #endif // OPTIONBUTTONWIDGET_H_H_HEAD__FILE__

@@ -2,11 +2,9 @@
 
 #include <qcoreevent.h>
 #include <QPainter>
-#include <QVBoxLayout>
+#include <QResizeEvent>
 
 #include "../mainWidget.h"
-
-#include "musicListOptionItem/musicListOptionItem.h"
 
 #include "optionButtonWidget/optionButtonWidget.h"
 
@@ -17,10 +15,6 @@ OptionWidget::OptionWidget( MainWidget *main_widget ) : QWidget( main_widget ),
 	mainWidget( main_widget ), currentOptionWidgetItem( nullptr ) {
 	optionCenterWidget = new OptionCenterWidget( this );
 	optionButtonWidget = new OptionButtonWidget( this );
-
-	mainLayout = new QVBoxLayout( this );
-	mainLayout->addWidget( optionCenterWidget, 9 );
-	mainLayout->addWidget( optionButtonWidget, 1 );
 
 	//auto musicListOptionItem = new MusicListOptionItem( this );
 	//requestShow( musicListOptionItem );
@@ -84,9 +78,20 @@ OptionWidgetItem * OptionWidget::getCurrentOptionWidgetItem( ) const {
 bool OptionWidget::event( QEvent *event ) {
 	auto type = event->type( );
 	switch( type ) {
-		case QEvent::Paint :
-			QPainter p( this );
-			p.fillRect( contentsRect( ), Qt::GlobalColor::red );
+		case QEvent::Resize : {
+			auto resizeEvent = static_cast< QResizeEvent * >( event );
+			auto newSize = resizeEvent->size( );
+			int newHeight = newSize.height( );
+			int newWidth = newSize.width( );
+			int buttonHeight = optionButtonWidget->height( );
+			if( newHeight < buttonHeight )
+				break;
+			int modHeight = newHeight - buttonHeight;
+			optionCenterWidget->setGeometry( 0, 0, newWidth, modHeight );
+			optionButtonWidget->move( 0, modHeight );
+			optionButtonWidget->setFixedWidth( newWidth );
+		}
+		break;
 	}
 	return QWidget::event( event );
 }
