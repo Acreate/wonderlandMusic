@@ -18,6 +18,8 @@ protected:
 	virtual bool takeButtonWidget( OptionWidgetItemButton *option_widget_item_button );
 	virtual bool appendButtonWidget( OptionWidgetItemButton *option_widget_item_button );
 	virtual bool removeButtonWidget( OptionWidgetItemButton *option_widget_item_button );
+	virtual void takeClear( );
+	virtual void clear( );
 
 private:
 	OptionWidget *optionWidget;
@@ -37,6 +39,8 @@ class OptionButtonWidgetTools {
 	static bool takeButtonWidget( OptionButtonWidget *option_button_widget, OptionWidgetItemButton *option_widget_item_button );
 	static bool appendButtonWidget( OptionButtonWidget *option_button_widget, OptionWidgetItemButton *option_widget_item_button );
 	static bool removeButtonWidget( OptionButtonWidget *option_button_widget, OptionWidgetItemButton *option_widget_item_button );
+	static void takeClear( OptionButtonWidget *option_button_widget );
+	static void clear( OptionButtonWidget *option_button_widget );
 };
 
 #endif // OPTIONBUTTONWIDGET_H_H_HEAD__FILE__
