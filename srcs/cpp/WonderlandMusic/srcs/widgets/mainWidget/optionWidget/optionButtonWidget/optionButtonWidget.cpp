@@ -37,6 +37,19 @@ bool OptionButtonWidget::removeButtonWidget( OptionWidgetItemButton *option_widg
 	delete option_widget_item_button;
 	return true;
 }
+void OptionButtonWidget::takeClear( ) {
+	optionWidgetItemButtonVector.clear( );
+}
+void OptionButtonWidget::clear( ) {
+	auto count = optionWidgetItemButtonVector.size( );
+	if( count != 0 ) {
+		decltype(count) index = 0;
+		auto data = optionWidgetItemButtonVector.data( );
+		for( ; index < count; index += 1 )
+			delete data[ index ];
+		optionWidgetItemButtonVector.clear( );
+	}
+}
 OptionButtonWidget::OptionButtonWidget( OptionWidget *option_widget ) : QWidget( option_widget ), optionWidget( option_widget ) {
 }
 bool OptionButtonWidget::event( QEvent *event ) {
@@ -66,4 +79,10 @@ bool OptionButtonWidgetTools::appendButtonWidget( OptionButtonWidget *option_but
 }
 bool OptionButtonWidgetTools::removeButtonWidget( OptionButtonWidget *option_button_widget, OptionWidgetItemButton *option_widget_item_button ) {
 	return option_button_widget->removeButtonWidget( option_widget_item_button );
+}
+void OptionButtonWidgetTools::takeClear( OptionButtonWidget *option_button_widget ) {
+	option_button_widget->takeClear( );
+}
+void OptionButtonWidgetTools::clear( OptionButtonWidget *option_button_widget ) {
+	option_button_widget->clear( );
 }

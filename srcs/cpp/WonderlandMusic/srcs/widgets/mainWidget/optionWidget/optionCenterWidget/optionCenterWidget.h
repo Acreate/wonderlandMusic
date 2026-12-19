@@ -18,6 +18,8 @@ protected:
 	virtual bool takeOptionWidgetItemWidget( OptionWidgetItemWidget *option_widget_item_widget );
 	virtual bool appendOptionWidgetItemWidget( OptionWidgetItemWidget *option_widget_item_widget );
 	virtual bool removeOptionWidgetItemWidget( OptionWidgetItemWidget *option_widget_item_widget );
+	virtual void takeClear( );
+	virtual void clear( );
 
 private:
 	OptionWidget *optionWidget;
@@ -37,5 +39,7 @@ class OptionCenterWidgetTools {
 	static bool takeOptionWidgetItemWidget( OptionCenterWidget *option_center_widget, OptionWidgetItemWidget *option_widget_item_widget );
 	static bool appendOptionWidgetItemWidget( OptionCenterWidget *option_center_widget, OptionWidgetItemWidget *option_widget_item_widget );
 	static bool removeOptionWidgetItemWidget( OptionCenterWidget *option_center_widget, OptionWidgetItemWidget *option_widget_item_widget );
+	static void takeClear( OptionCenterWidget *option_center_widget );
+	static void clear( OptionCenterWidget *option_center_widget );
 };
 #endif // OPTIONCENTERWIDGET_H_H_HEAD__FILE__

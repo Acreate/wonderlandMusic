@@ -37,6 +37,19 @@ bool OptionCenterWidget::removeOptionWidgetItemWidget( OptionWidgetItemWidget *o
 	delete option_widget_item_widget;
 	return true;
 }
+void OptionCenterWidget::takeClear( ) {
+	optionWidgetItemWidgets.clear( );
+}
+void OptionCenterWidget::clear( ) {
+	auto count = optionWidgetItemWidgets.size( );
+	if( count != 0 ) {
+		decltype(auto) index = 0;
+		auto data = optionWidgetItemWidgets.data( );
+		for( ; index < count; index += 1 )
+			delete data[ index ];
+		optionWidgetItemWidgets.clear( );
+	}
+}
 OptionCenterWidget::OptionCenterWidget( OptionWidget *option_widget ) : QWidget( option_widget ), optionWidget( option_widget ) {
 }
 bool OptionCenterWidget::event( QEvent *event ) {
@@ -65,4 +78,10 @@ bool OptionCenterWidgetTools::appendOptionWidgetItemWidget( OptionCenterWidget *
 }
 bool OptionCenterWidgetTools::removeOptionWidgetItemWidget( OptionCenterWidget *option_center_widget, OptionWidgetItemWidget *option_widget_item_widget ) {
 	return option_center_widget->removeOptionWidgetItemWidget( option_widget_item_widget );
+}
+void OptionCenterWidgetTools::takeClear( OptionCenterWidget *option_center_widget ) {
+	option_center_widget->takeClear( );
+}
+void OptionCenterWidgetTools::clear( OptionCenterWidget *option_center_widget ) {
+	option_center_widget->clear( );
 }
