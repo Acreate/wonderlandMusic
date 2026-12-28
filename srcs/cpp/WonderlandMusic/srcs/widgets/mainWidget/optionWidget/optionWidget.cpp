@@ -8,10 +8,6 @@
 
 #include "musicListOptionItem/musicListOptionItem.h"
 
-#include "optionButtonWidget/optionButtonWidget.h"
-
-#include "optionCenterWidget/optionCenterWidget.h"
-
 #include "optionWidgetItem/optionWidgetItem.h"
 bool OptionWidget::findItem( OptionWidgetItemPtrListSize &result_index, OptionWidgetItem *request_option_widget_item ) {
 	if( request_option_widget_item == nullptr )
@@ -26,66 +22,85 @@ bool OptionWidget::findItem( OptionWidgetItemPtrListSize &result_index, OptionWi
 	}
 	return false;
 }
+bool OptionWidget::updateLayoutWidget( ) {
+	int newHeight = currentWidgetSize->height( );
+	int newWidth = currentWidgetSize->width( );
+	if( newHeight < buttonHeight )
+		return false;
+	if( currentOptionWidgetItem == nullptr )
+		return false;
+	auto qWidget = currentOptionWidgetItem->toQWidget( );
+	if( qWidget == nullptr )
+		return false;
+	int modHeight = newHeight - buttonHeight;
+	qWidget->setGeometry( 0, 0, newWidth, modHeight );
+	update( );
+	return true;
+}
+bool OptionWidget::updateButtonWidget( ) {
+	QPainter painter( this );
+	int newHeight = currentWidgetSize->height( );
+	painter.drawImage( 0, newHeight, *buttonVectorImage );
+	return true;
+}
+bool OptionWidget::renderButtonWidget( ) {
+	resizeUpdateWidget = true;
+	repaint( );
+	return false;
+}
 OptionWidget::OptionWidget( MainWidget *main_widget ) : QWidget( main_widget ),
-	mainWidget( main_widget ), currentOptionWidgetItem( nullptr ) {
-	optionCenterWidget = new OptionCenterWidget( this );
-	optionButtonWidget = new OptionButtonWidget( this );
-
-	auto musicListOptionItem = new MusicListOptionItem( this );
+	mainWidget( main_widget ), currentOptionWidgetItem( nullptr ), resizeUpdateWidget( true ), buttonHeight( 100 ), buttonWidth( 100 ), buttonSpacing( 10 ), buttonStartSpace( 10 ), buttonLastSpace( 10 ), buttonVectorImage( new QImage ), currentWidgetSize( new QSize ) {
+	auto musicListOptionItem = new MusicListOptionItem( this, QImage( "" ), "音乐列表" );
 	requestShow( musicListOptionItem );
 }
 bool OptionWidget::requestShow( OptionWidgetItem *request_option_widget_item ) {
-	OptionWidgetItemPtrListSize index;
-	if( OptionWidget::findItem( index, request_option_widget_item ) == false )
-		return false;
-	if( OptionWidgetTools::showItem( request_option_widget_item ) == false )
-		return false;
-	auto old = currentOptionWidgetItem;
-	currentOptionWidgetItem = request_option_widget_item;
-	OptionWidgetTools::hideItem( old );
-	return true;
+	auto qWidget = request_option_widget_item->toQWidget( );
+	if( qWidget ) {
+		OptionWidgetItemPtrListSize index;
+		if( OptionWidget::findItem( index, request_option_widget_item ) == false )
+			return false;
+		qWidget->show( );
+		if( qWidget->isHidden( ) )
+			return false;
+		if( currentOptionWidgetItem ) {
+			qWidget = currentOptionWidgetItem->toQWidget( );
+			qWidget->hide( );
+		}
+		currentOptionWidgetItem = request_option_widget_item;
+		return true;
+	}
+	return false;
 }
 bool OptionWidget::requestHide( OptionWidgetItem *request_option_widget_item ) {
-	if( OptionWidget::takeItem( request_option_widget_item ) == false )
-		return false;
-	if( OptionWidgetTools::hideItem( request_option_widget_item ) == false )
-		return false;
-	return true;
+	auto qWidget = request_option_widget_item->toQWidget( );
+	if( qWidget ) {
+		OptionWidgetItemPtrListSize index;
+		if( OptionWidget::findItem( index, request_option_widget_item ) == false )
+			return false;
+		qWidget->hide( );
+		return true;
+	}
+	return false;
 }
 bool OptionWidget::appendItem( OptionWidgetItem *option_widget_item ) {
 	if( option_widget_item == nullptr )
 		return false;
-	auto count = optionWidgetItemList.size( );
-	if( count != 0 ) {
-		auto data = optionWidgetItemList.data( );
-		decltype(count) index = 0;
-		for( ; index < count; index += 1 )
-			if( data[ index ] == option_widget_item )
-				return true; // 已经存在
-	}
-
-	auto optionWidgetItemWidget = OptionWidgetTools::getOptionWidgetItemWidget( option_widget_item );
-	if( optionWidgetItemWidget == nullptr )
-		return false;
-	auto optionWidgetItemButton = OptionWidgetTools::getOptionWidgetItemButton( option_widget_item );
-	if( optionWidgetItemButton == nullptr )
-		return false;
-
-	auto f1 = OptionCenterWidgetTools::appendOptionWidgetItemWidget( optionCenterWidget, optionWidgetItemWidget );
-
-	auto f2 = OptionButtonWidgetTools::appendButtonWidget( optionButtonWidget, optionWidgetItemButton );
-	if( f1 == false || f2 == false ) {
-		OptionCenterWidgetTools::takeOptionWidgetItemWidget( optionCenterWidget, optionWidgetItemWidget );
-		OptionButtonWidgetTools::takeButtonWidget( optionButtonWidget, optionWidgetItemButton );
-		return false;
-	}
+	OptionWidgetItemPtrListSize index;
+	if( OptionWidget::findItem( index, option_widget_item ) == true )
+		return true;
 	optionWidgetItemList.emplace_back( option_widget_item );
+	OptionWidget::renderButtonWidget( );
+
 	return true;
 }
 bool OptionWidget::removeItem( OptionWidgetItem *option_widget_item ) {
-	if( OptionWidget::takeItem( option_widget_item ) == false )
+	OptionWidgetItemPtrListSize index;
+
+	if( OptionWidget::findItem( index, option_widget_item ) == false )
 		return false;
+	optionWidgetItemList.erase( optionWidgetItemList.begin( ) + index );
 	delete option_widget_item;
+	OptionWidget::renderButtonWidget( );
 	return true;
 }
 bool OptionWidget::takeItem( OptionWidgetItem *option_widget_item ) {
@@ -93,15 +108,9 @@ bool OptionWidget::takeItem( OptionWidgetItem *option_widget_item ) {
 
 	if( OptionWidget::findItem( index, option_widget_item ) ) {
 		auto data = optionWidgetItemList.data( );
-		auto optionWidgetItemWidget = OptionWidgetTools::getOptionWidgetItemWidget( option_widget_item );
-		auto optionWidgetItemButton = OptionWidgetTools::getOptionWidgetItemButton( option_widget_item );
-
-		auto f1 = OptionCenterWidgetTools::takeOptionWidgetItemWidget( optionCenterWidget, optionWidgetItemWidget );
-		auto f2 = OptionButtonWidgetTools::takeButtonWidget( optionButtonWidget, optionWidgetItemButton );
-		if( f1 == false || f2 == false )
-			return false;
 		auto iterator = optionWidgetItemList.begin( );
 		optionWidgetItemList.erase( iterator + index );
+		OptionWidget::renderButtonWidget( );
 		return true;
 	}
 	return false;
@@ -112,19 +121,15 @@ OptionWidgetItem * OptionWidget::getCurrentOptionWidgetItem( ) const {
 bool OptionWidget::event( QEvent *event ) {
 	auto type = event->type( );
 	switch( type ) {
+		case QEvent::Paint :
+			if( resizeUpdateWidget == false )
+				break;
 		case QEvent::Resize : {
 			auto resizeEvent = static_cast< QResizeEvent * >( event );
-			auto newSize = resizeEvent->size( );
-			int newHeight = newSize.height( );
-			int newWidth = newSize.width( );
-			int buttonHeight = optionButtonWidget->height( );
-			if( newHeight < buttonHeight )
-				break;
-			int modHeight = newHeight - buttonHeight;
-			optionCenterWidget->setGeometry( 0, 0, newWidth, modHeight );
-			optionButtonWidget->move( 0, modHeight );
-			optionButtonWidget->setFixedWidth( newWidth );
+			*currentWidgetSize = resizeEvent->size( );
+			updateLayoutWidget( );
 		}
+
 		break;
 	}
 	return QWidget::event( event );

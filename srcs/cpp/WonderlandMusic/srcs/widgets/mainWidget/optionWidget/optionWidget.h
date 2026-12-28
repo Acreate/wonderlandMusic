@@ -3,8 +3,6 @@
 #include <QWidget>
 
 class QVBoxLayout;
-class OptionCenterWidget;
-class OptionButtonWidget;
 class OptionWidgetItem;
 class MainWidget;
 
@@ -15,13 +13,22 @@ protected:
 	using OptionWidgetItemPtrList = QList< OptionWidgetItem * >;
 	using OptionWidgetItemPtrListSize = OptionWidgetItemPtrList::size_type;
 	MainWidget *mainWidget;
-	OptionCenterWidget *optionCenterWidget;
-	OptionButtonWidget *optionButtonWidget;
 	OptionWidgetItemPtrList optionWidgetItemList;
 	OptionWidgetItem *currentOptionWidgetItem;
+	bool resizeUpdateWidget;
+	int buttonHeight;
+	int buttonWidth;
+	int buttonSpacing;
+	int buttonStartSpace;
+	int buttonLastSpace;
+	QSize *currentWidgetSize;
+	QImage *buttonVectorImage;
 
 protected:
 	virtual bool findItem( OptionWidgetItemPtrListSize &result_index, OptionWidgetItem *request_option_widget_item );
+	virtual bool updateLayoutWidget( );
+	virtual bool updateButtonWidget( );
+	virtual bool renderButtonWidget( );
 
 public:
 	OptionWidget( MainWidget *main_widget );

@@ -1,17 +1,18 @@
 ﻿#ifndef MUSICLISTOPTIONITEM_H_H_HEAD__FILE__
 #define MUSICLISTOPTIONITEM_H_H_HEAD__FILE__
+#include <QWidget>
+
 #include "../optionWidgetItem/optionWidgetItem.h"
 
-class MusicListOptionItem : public OptionWidgetItem {
+class MusicListOptionItem : public QWidget, public OptionWidgetItem {
 	Q_OBJECT;
+
 public:
-	explicit MusicListOptionItem( OptionWidget *parent );
+	MusicListOptionItem( OptionWidget *parent, const QImage &ico_image, const QString &text );
+
+	QWidget * toQWidget( ) override;
 
 protected:
-	bool setOptionWidgetItemWidget( OptionWidgetItemWidget *option_widget_item_widget ) override;
-	bool setOptionWidgetItemButton( OptionWidgetItemButton *option_widget_item_button ) override;
-	bool showItem( ) override;
-	bool hideItem( ) override;
 };
 
 #endif // MUSICLISTOPTIONITEM_H_H_HEAD__FILE__

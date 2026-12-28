@@ -15,8 +15,8 @@ private:
 public:
 	OptionWidgetItem( OptionWidget *parent, const QImage &ico_image, const QString &text );
 	virtual ~OptionWidgetItem( );
-	virtual const QImage & getButtonIco( ) const = 0;
-	virtual const QString & getButtonText( ) const = 0;
+	virtual const QImage & getButtonIco( ) const;
+	virtual const QString & getButtonText( ) const;
 	virtual QWidget * toQWidget( ) = 0;
 	virtual bool isItemShow( ) const;
 	virtual bool showItem( );

@@ -7,9 +7,15 @@ OptionWidgetItem::OptionWidgetItem( OptionWidget *parent, const QImage &ico_imag
 }
 OptionWidgetItem::~OptionWidgetItem( ) {
 	if( optionWidget )
-		optionWidget->removeItem( this );
+		optionWidget->takeItem( this );
 	delete icoImage;
 	delete text;
+}
+const QImage & OptionWidgetItem::getButtonIco( ) const {
+	return *icoImage;
+}
+const QString & OptionWidgetItem::getButtonText( ) const {
+	return *text;
 }
 bool OptionWidgetItem::isItemShow( ) const {
 	if( optionWidget == nullptr )
