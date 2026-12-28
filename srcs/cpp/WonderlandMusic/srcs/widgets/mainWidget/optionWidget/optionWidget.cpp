@@ -32,29 +32,73 @@ bool OptionWidget::updateLayoutWidget( ) {
 	if( qWidget == nullptr )
 		return false;
 	int newWidth = currentWidgetSize->width( );
-	int modHeight = newHeight - buttonHeight;
-	qWidget->setGeometry( 0, 0, newWidth, modHeight );
+	buttonOffsetHStart = newHeight - buttonHeight;
+	qWidget->setGeometry( 0, 0, newWidth, buttonOffsetHStart );
 	update( );
 	return true;
 }
 bool OptionWidget::updateButtonWidget( ) {
+	if( buttonVectorImage->isNull( ) )
+		return true;
 	QPainter painter( this );
-	int newHeight = currentWidgetSize->height( );
-	painter.drawImage( buttonOffsetStart, newHeight, *buttonVectorImage );
+	painter.fillRect( 0, buttonOffsetHStart, currentWidgetSize->width( ), currentWidgetSize->height( ) - buttonOffsetHStart, QColor( 0, 0, 0, 0 ) );
+	painter.drawImage( buttonOffsetXStart, buttonOffsetHStart, *buttonVectorImage );
 	return true;
 }
 bool OptionWidget::renderButtonWidget( ) {
+	if( buttonOffsetHStart == 0 )
+		return false;
+	auto count = optionWidgetItemList.size( );
+	if( count == 0 )
+		return true;
+	auto data = optionWidgetItemList.data( );
+	auto width = ( count - 1 ) * ( buttonWidth + buttonSpacing ) + buttonWidth + buttonStartSpace + buttonLastSpace;
+	*buttonVectorImage = QImage( width, buttonOffsetHStart, QImage::Format_RGBA8888 );
+	buttonVectorImage->fill( 0 );
+
+	QPainter painter;
+	painter.begin( buttonVectorImage );
+	int offsetX = buttonStartSpace;
+	decltype(count) index = 0;
+
+	for( ; index < count; index += 1 )
+		if( data[ index ] ) {
+			auto &buttonIco = data[ index ]->getButtonIco( );
+			QRect drawRect( offsetX, 0, buttonWidth, buttonWidth );
+			painter.drawImage( drawRect, buttonIco );
+			offsetX += buttonWidth + buttonSpacing;
+		}
+	painter.end( );
+	bool save = buttonVectorImage->save( "./buttonVectorImage.png" );
 	resizeUpdateWidget = true;
 	repaint( );
 	return false;
 }
+bool OptionWidget::releaseAllItem( ) {
+	qsizetype count = optionWidgetItemList.size( );
+	if( count == 0 )
+		return true;
+	auto data = optionWidgetItemList.data( );
+
+	decltype(optionWidgetItemList) conle( count );
+	auto conleData = conle.data( );
+
+	decltype(count) index = 0;
+	for( ; index < count; index += 1 )
+		conleData[ index ] = data[ index ];
+	optionWidgetItemList.clear( );
+	index = 0;
+	for( ; index < count; index += 1 )
+		delete conleData[ index ];
+	return true;
+}
 OptionWidget::OptionWidget( MainWidget *main_widget ) : QWidget( main_widget ),
-	mainWidget( main_widget ), currentOptionWidgetItem( nullptr ), resizeUpdateWidget( true ), buttonHeight( 100 ), buttonWidth( 100 ), buttonSpacing( 10 ), buttonStartSpace( 10 ), buttonLastSpace( 10 ), buttonVectorImage( new QImage ), currentWidgetSize( new QSize ), buttonOffsetStart( 0 ) {
-	auto musicListOptionItem = new MusicListOptionItem( this, QImage( "" ), "音乐列表" );
+	mainWidget( main_widget ), currentOptionWidgetItem( nullptr ), resizeUpdateWidget( true ), buttonHeight( 100 ), buttonWidth( 100 ), buttonSpacing( 10 ), buttonStartSpace( 10 ), buttonLastSpace( 10 ), buttonVectorImage( new QImage ), currentWidgetSize( new QSize ), buttonOffsetXStart( 0 ), buttonOffsetHStart( 0 ) {
+	auto musicListOptionItem = new MusicListOptionItem( this );
 	requestShow( musicListOptionItem );
 }
 OptionWidget::~OptionWidget( ) {
-	clearItem( );
+	releaseAllItem( );
 	delete buttonVectorImage;
 	delete currentWidgetSize;
 }
@@ -124,21 +168,8 @@ OptionWidgetItem * OptionWidget::getCurrentOptionWidgetItem( ) const {
 	return currentOptionWidgetItem;
 }
 bool OptionWidget::clearItem( ) {
-	qsizetype count = optionWidgetItemList.size( );
-	if( count == 0 )
-		return true;
-	auto data = optionWidgetItemList.data( );
-
-	decltype(optionWidgetItemList) conle( count );
-	auto conleData = conle.data( );
-
-	decltype(count) index = 0;
-	for( ; index < count; index += 1 )
-		conleData[ index ] = data[ index ];
-	optionWidgetItemList.clear( );
-	index = 0;
-	for( ; index < count; index += 1 )
-		delete conleData[ index ];
+	if( releaseAllItem( ) == false )
+		return false;
 	update( );
 	return true;
 }

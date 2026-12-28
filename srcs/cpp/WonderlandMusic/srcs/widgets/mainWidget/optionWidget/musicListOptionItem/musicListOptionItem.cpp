@@ -2,7 +2,7 @@
 
 #include "../optionWidget.h"
 
-MusicListOptionItem::MusicListOptionItem( OptionWidget *parent, const QImage &ico_image, const QString &text ) : QWidget( parent ), OptionWidgetItem( parent, ico_image, text ) {
+MusicListOptionItem::MusicListOptionItem( OptionWidget *parent ) : QWidget( parent ), OptionWidgetItem( parent, QImage( "./program/png/qtlogo-64.png" ), "音乐" ) {
 }
 
 QWidget * MusicListOptionItem::toQWidget( ) {

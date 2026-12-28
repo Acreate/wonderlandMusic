@@ -8,7 +8,7 @@ class MusicListOptionItem : public QWidget, public OptionWidgetItem {
 	Q_OBJECT;
 
 public:
-	MusicListOptionItem( OptionWidget *parent, const QImage &ico_image, const QString &text );
+	MusicListOptionItem( OptionWidget *parent );
 
 	QWidget * toQWidget( ) override;
 

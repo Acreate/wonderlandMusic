@@ -21,6 +21,8 @@ protected:
 	int buttonSpacing;
 	int buttonStartSpace;
 	int buttonLastSpace;
+	int buttonOffsetXStart;
+	int buttonOffsetHStart;
 	QSize *currentWidgetSize;
 	QImage *buttonVectorImage;
 
@@ -29,9 +31,10 @@ protected:
 	virtual bool updateLayoutWidget( );
 	virtual bool updateButtonWidget( );
 	virtual bool renderButtonWidget( );
-
+	virtual bool releaseAllItem( );
 public:
 	OptionWidget( MainWidget *main_widget );
+	~OptionWidget( ) override;
 
 	virtual bool requestShow( OptionWidgetItem *request_option_widget_item );
 	virtual bool requestHide( OptionWidgetItem *request_option_widget_item );
@@ -40,6 +43,7 @@ public:
 	virtual bool removeItem( OptionWidgetItem *option_widget_item );
 	virtual bool takeItem( OptionWidgetItem *option_widget_item );
 	virtual OptionWidgetItem * getCurrentOptionWidgetItem( ) const;
+	virtual bool clearItem( );
 
 protected:
 	bool event( QEvent *event ) override;
