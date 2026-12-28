@@ -24,7 +24,6 @@ bool OptionWidget::findItem( OptionWidgetItemPtrListSize &result_index, OptionWi
 }
 bool OptionWidget::updateLayoutWidget( ) {
 	int newHeight = currentWidgetSize->height( );
-	int newWidth = currentWidgetSize->width( );
 	if( newHeight < buttonHeight )
 		return false;
 	if( currentOptionWidgetItem == nullptr )
@@ -32,6 +31,7 @@ bool OptionWidget::updateLayoutWidget( ) {
 	auto qWidget = currentOptionWidgetItem->toQWidget( );
 	if( qWidget == nullptr )
 		return false;
+	int newWidth = currentWidgetSize->width( );
 	int modHeight = newHeight - buttonHeight;
 	qWidget->setGeometry( 0, 0, newWidth, modHeight );
 	update( );
@@ -40,7 +40,7 @@ bool OptionWidget::updateLayoutWidget( ) {
 bool OptionWidget::updateButtonWidget( ) {
 	QPainter painter( this );
 	int newHeight = currentWidgetSize->height( );
-	painter.drawImage( 0, newHeight, *buttonVectorImage );
+	painter.drawImage( buttonOffsetStart, newHeight, *buttonVectorImage );
 	return true;
 }
 bool OptionWidget::renderButtonWidget( ) {
@@ -49,9 +49,14 @@ bool OptionWidget::renderButtonWidget( ) {
 	return false;
 }
 OptionWidget::OptionWidget( MainWidget *main_widget ) : QWidget( main_widget ),
-	mainWidget( main_widget ), currentOptionWidgetItem( nullptr ), resizeUpdateWidget( true ), buttonHeight( 100 ), buttonWidth( 100 ), buttonSpacing( 10 ), buttonStartSpace( 10 ), buttonLastSpace( 10 ), buttonVectorImage( new QImage ), currentWidgetSize( new QSize ) {
+	mainWidget( main_widget ), currentOptionWidgetItem( nullptr ), resizeUpdateWidget( true ), buttonHeight( 100 ), buttonWidth( 100 ), buttonSpacing( 10 ), buttonStartSpace( 10 ), buttonLastSpace( 10 ), buttonVectorImage( new QImage ), currentWidgetSize( new QSize ), buttonOffsetStart( 0 ) {
 	auto musicListOptionItem = new MusicListOptionItem( this, QImage( "" ), "音乐列表" );
 	requestShow( musicListOptionItem );
+}
+OptionWidget::~OptionWidget( ) {
+	clearItem( );
+	delete buttonVectorImage;
+	delete currentWidgetSize;
 }
 bool OptionWidget::requestShow( OptionWidgetItem *request_option_widget_item ) {
 	auto qWidget = request_option_widget_item->toQWidget( );
@@ -118,12 +123,32 @@ bool OptionWidget::takeItem( OptionWidgetItem *option_widget_item ) {
 OptionWidgetItem * OptionWidget::getCurrentOptionWidgetItem( ) const {
 	return currentOptionWidgetItem;
 }
+bool OptionWidget::clearItem( ) {
+	qsizetype count = optionWidgetItemList.size( );
+	if( count == 0 )
+		return true;
+	auto data = optionWidgetItemList.data( );
+
+	decltype(optionWidgetItemList) conle( count );
+	auto conleData = conle.data( );
+
+	decltype(count) index = 0;
+	for( ; index < count; index += 1 )
+		conleData[ index ] = data[ index ];
+	optionWidgetItemList.clear( );
+	index = 0;
+	for( ; index < count; index += 1 )
+		delete conleData[ index ];
+	update( );
+	return true;
+}
 bool OptionWidget::event( QEvent *event ) {
+	bool eventResult = QWidget::event( event );
 	auto type = event->type( );
 	switch( type ) {
 		case QEvent::Paint :
-			if( resizeUpdateWidget == false )
-				break;
+			updateButtonWidget( );
+			break;
 		case QEvent::Resize : {
 			auto resizeEvent = static_cast< QResizeEvent * >( event );
 			*currentWidgetSize = resizeEvent->size( );
@@ -132,5 +157,5 @@ bool OptionWidget::event( QEvent *event ) {
 
 		break;
 	}
-	return QWidget::event( event );
+	return eventResult;
 }
