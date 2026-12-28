@@ -13,6 +13,19 @@
 #include "optionCenterWidget/optionCenterWidget.h"
 
 #include "optionWidgetItem/optionWidgetItem.h"
+bool OptionWidget::findItem( OptionWidgetItemPtrListSize &result_index, OptionWidgetItem *request_option_widget_item ) {
+	if( request_option_widget_item == nullptr )
+		return false;
+	auto count = optionWidgetItemList.size( );
+	if( count != 0 ) {
+		auto data = optionWidgetItemList.data( );
+		result_index = 0;
+		for( ; result_index < count; result_index += 1 )
+			if( data[ result_index ] == request_option_widget_item )
+				return true;
+	}
+	return false;
+}
 OptionWidget::OptionWidget( MainWidget *main_widget ) : QWidget( main_widget ),
 	mainWidget( main_widget ), currentOptionWidgetItem( nullptr ) {
 	optionCenterWidget = new OptionCenterWidget( this );
@@ -22,7 +35,8 @@ OptionWidget::OptionWidget( MainWidget *main_widget ) : QWidget( main_widget ),
 	requestShow( musicListOptionItem );
 }
 bool OptionWidget::requestShow( OptionWidgetItem *request_option_widget_item ) {
-	if( OptionWidget::takeItem( request_option_widget_item ) == false )
+	OptionWidgetItemPtrListSize index;
+	if( OptionWidget::findItem( index, request_option_widget_item ) == false )
 		return false;
 	if( OptionWidgetTools::showItem( request_option_widget_item ) == false )
 		return false;
@@ -75,25 +89,20 @@ bool OptionWidget::removeItem( OptionWidgetItem *option_widget_item ) {
 	return true;
 }
 bool OptionWidget::takeItem( OptionWidgetItem *option_widget_item ) {
-	if( option_widget_item == nullptr )
-		return false;
-	auto count = optionWidgetItemList.size( );
-	if( count != 0 ) {
-		auto data = optionWidgetItemList.data( );
-		decltype(count) index = 0;
-		for( ; index < count; index += 1 )
-			if( data[ index ] == option_widget_item ) {
-				auto optionWidgetItemWidget = OptionWidgetTools::getOptionWidgetItemWidget( option_widget_item );
-				auto optionWidgetItemButton = OptionWidgetTools::getOptionWidgetItemButton( option_widget_item );
+	OptionWidgetItemPtrListSize index;
 
-				auto f1 = OptionCenterWidgetTools::takeOptionWidgetItemWidget( optionCenterWidget, optionWidgetItemWidget );
-				auto f2 = OptionButtonWidgetTools::takeButtonWidget( optionButtonWidget, optionWidgetItemButton );
-				if( f1 == false || f2 == false )
-					return false;
-				auto iterator = optionWidgetItemList.begin( );
-				optionWidgetItemList.erase( iterator + index );
-				return true;
-			}
+	if( OptionWidget::findItem( index, option_widget_item ) ) {
+		auto data = optionWidgetItemList.data( );
+		auto optionWidgetItemWidget = OptionWidgetTools::getOptionWidgetItemWidget( option_widget_item );
+		auto optionWidgetItemButton = OptionWidgetTools::getOptionWidgetItemButton( option_widget_item );
+
+		auto f1 = OptionCenterWidgetTools::takeOptionWidgetItemWidget( optionCenterWidget, optionWidgetItemWidget );
+		auto f2 = OptionButtonWidgetTools::takeButtonWidget( optionButtonWidget, optionWidgetItemButton );
+		if( f1 == false || f2 == false )
+			return false;
+		auto iterator = optionWidgetItemList.begin( );
+		optionWidgetItemList.erase( iterator + index );
+		return true;
 	}
 	return false;
 }

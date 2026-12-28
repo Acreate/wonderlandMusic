@@ -12,17 +12,23 @@ class OptionWidget : public QWidget {
 	Q_OBJECT;
 
 protected:
+	using OptionWidgetItemPtrList = QList< OptionWidgetItem * >;
+	using OptionWidgetItemPtrListSize = OptionWidgetItemPtrList::size_type;
 	MainWidget *mainWidget;
 	OptionCenterWidget *optionCenterWidget;
 	OptionButtonWidget *optionButtonWidget;
-	QList< OptionWidgetItem * > optionWidgetItemList;
+	OptionWidgetItemPtrList optionWidgetItemList;
 	OptionWidgetItem *currentOptionWidgetItem;
+
+protected:
+	virtual bool findItem( OptionWidgetItemPtrListSize &result_index, OptionWidgetItem *request_option_widget_item );
 
 public:
 	OptionWidget( MainWidget *main_widget );
 
 	virtual bool requestShow( OptionWidgetItem *request_option_widget_item );
 	virtual bool requestHide( OptionWidgetItem *request_option_widget_item );
+
 	virtual bool appendItem( OptionWidgetItem *option_widget_item );
 	virtual bool removeItem( OptionWidgetItem *option_widget_item );
 	virtual bool takeItem( OptionWidgetItem *option_widget_item );
